@@ -29,9 +29,15 @@ async function handleGET(req){
     display_order integer not null default 0,
     on_hold boolean not null default false
   )`;
+  await sql`alter table weekly_schedules add column if not exists schedule_kind text`;
+  await sql`alter table weekly_schedules add column if not exists category text`;
+  await sql`alter table weekly_schedules add column if not exists first_name text`;
+  await sql`alter table weekly_schedules add column if not exists last_name text`;
+  await sql`alter table weekly_schedules add column if not exists display_order integer not null default 0`;
   await sql`alter table weekly_schedules add column if not exists phone_number text`;
   await sql`alter table weekly_schedules add column if not exists email text`;
   await sql`alter table weekly_schedules add column if not exists on_hold boolean not null default false`;
+  await sql`alter table weekly_schedules add column if not exists email text`;
   const rows=await sql`
     select id,schedule_kind,category,first_name,last_name,email,phone_number,on_hold
     from weekly_schedules
