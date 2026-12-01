@@ -52,6 +52,8 @@ async function handleGET(req){
     last_name:row.last_name,
     email:row.email||'',
     phone_number:row.phone_number||'',
+    primary_email:row.email||'',
+    primary_contact:row.phone_number||'',
     on_hold:Boolean(row.on_hold)
   })),{headers:{'Cache-Control':'no-store'}});
 }
