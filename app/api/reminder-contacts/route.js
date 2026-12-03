@@ -37,9 +37,11 @@ async function handleGET(req){
   await sql`alter table weekly_schedules add column if not exists phone_number text`;
   await sql`alter table weekly_schedules add column if not exists email text`;
   await sql`alter table weekly_schedules add column if not exists on_hold boolean not null default false`;
+  await sql`alter table weekly_schedules add column if not exists secondary_email text`;
+  await sql`alter table weekly_schedules add column if not exists secondary_contact text`;
   await sql`alter table weekly_schedules add column if not exists email text`;
   const rows=await sql`
-    select id,schedule_kind,category,first_name,last_name,email,phone_number,on_hold
+    select id,schedule_kind,category,first_name,last_name,email,phone_number,secondary_email,secondary_contact,on_hold
     from weekly_schedules
     where schedule_kind=${kind}
     order by display_order,id
@@ -54,6 +56,8 @@ async function handleGET(req){
     phone_number:row.phone_number||'',
     primary_email:row.email||'',
     primary_contact:row.phone_number||'',
+    secondary_email:row.secondary_email||'',
+    secondary_contact:row.secondary_contact||'',
     on_hold:Boolean(row.on_hold)
   })),{headers:{'Cache-Control':'no-store'}});
 }
